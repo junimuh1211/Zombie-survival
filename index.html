@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{color-scheme:dark;--fg:#e8ecef;--red:#d33}
-html,body{margin:0;height:100%;overflow:hidden;background:#0b0d10;color:var(--fg);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;touch-action:none;-webkit-user-select:none;user-select:none}
+html,body{margin:0;width:100%;height:100%;min-height:100%;overflow:hidden;background:#0b0d10;color:var(--fg);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;touch-action:none;-webkit-user-select:none;user-select:none}
 canvas{display:block;position:fixed;inset:0}
 .hud{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);padding:10px 14px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;font-weight:700;text-shadow:0 1px 3px #000}
 .hud>div:nth-child(2){text-align:center;font-size:14px}.hud>div:last-child{text-align:right}
@@ -21,13 +21,31 @@ canvas{display:block;position:fixed;inset:0}
 #ov h1{font-size:28px;margin:0 0 8px;color:var(--red)}#ov p{margin:6px 0;line-height:1.5}.s{font-size:13px;opacity:.75}
 #go,#out{font-size:20px;padding:12px 36px;border:0;border-radius:10px;background:var(--red);color:#fff;font-weight:700;margin:14px 0}
 #ui{display:none}.touch #ui{display:block}
-#joy{position:fixed;left:100px;bottom:calc(28px + env(safe-area-inset-bottom,0px));width:130px;height:130px;border-radius:50%;background:#fff2;border:2px solid #fff5}
+#joy{position:fixed;left:max(28px,calc(env(safe-area-inset-left,0px) + 24px));bottom:calc(28px + env(safe-area-inset-bottom,0px));width:clamp(118px,15vw,146px);height:clamp(118px,15vw,146px);border-radius:50%;background:#fff2;border:2px solid #fff5}
 #knob{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:#fff6}
 .b{position:fixed;border-radius:50%;border:2px solid #fff6;display:flex;align-items:center;justify-content:center;color:#fff}
 #fire{right:26px;bottom:calc(46px + env(safe-area-inset-bottom,0px));width:92px;height:92px;background:#e336;font-size:34px}
 #rel{right:132px;bottom:calc(34px + env(safe-area-inset-bottom,0px));width:56px;height:56px;background:#fff3;font-size:22px}
-#rot{display:none;position:fixed;inset:0;z-index:9;background:#000e;align-items:center;justify-content:center;font-size:22px;font-weight:700;text-align:center;padding:20px;line-height:1.6}
+#rot{display:none;position:fixed;inset:0;z-index:20;background:#000e;align-items:center;justify-content:center;font-size:22px;font-weight:700;text-align:center;padding:20px;line-height:1.6}
 @media (orientation:portrait){.touch #rot{display:flex}}
+/* iPad 및 큰 화면 터치 조작 최적화 */
+@media (pointer:coarse) and (min-width:700px){
+  #fire{right:max(34px,calc(env(safe-area-inset-right,0px) + 28px));bottom:calc(54px + env(safe-area-inset-bottom,0px));width:108px;height:108px;font-size:40px}
+  #rel{right:164px;bottom:calc(42px + env(safe-area-inset-bottom,0px));width:66px;height:66px;font-size:26px}
+  #ad{right:34px;bottom:calc(226px + env(safe-area-inset-bottom,0px));width:66px;height:66px;font-size:28px}
+  #cr{right:34px;bottom:calc(144px + env(safe-area-inset-bottom,0px));width:66px;height:66px;font-size:28px}
+  #sw{right:112px;bottom:calc(144px + env(safe-area-inset-bottom,0px));width:66px;height:66px;font-size:26px}
+  #shop{width:min(380px,48vw);padding:18px}
+  #ov h1{font-size:clamp(28px,4vw,38px)}
+}
+@media (max-height:500px) and (pointer:coarse){
+  #joy{width:112px;height:112px}
+  #fire{width:82px;height:82px;right:24px;bottom:calc(32px + env(safe-area-inset-bottom,0px))}
+  #rel{right:118px;bottom:calc(28px + env(safe-area-inset-bottom,0px));width:52px;height:52px}
+  #ad{right:24px;bottom:calc(128px + env(safe-area-inset-bottom,0px));width:52px;height:52px}
+  #cr{right:24px;bottom:calc(92px + env(safe-area-inset-bottom,0px));width:48px;height:48px}
+  #sw{right:82px;bottom:calc(92px + env(safe-area-inset-bottom,0px));width:48px;height:48px}
+}
 #shop{display:none;position:fixed;top:0;right:0;bottom:0;width:min(340px,62vw);background:#000d;padding:14px 16px;box-sizing:border-box;overflow:auto;touch-action:pan-y;z-index:2}#shop h2{margin:0 0 6px;color:var(--red)}.it{display:flex;justify-content:space-between;width:100%;margin:5px 0;padding:11px;border:0;border-radius:8px;background:#333;color:#fff;font-size:15px}.it:disabled{opacity:.4}.dvb{margin-top:8px;padding:8px 14px;border:1px solid #fff4;border-radius:8px;background:#0006;color:#fff9;font-size:13px}
 #dev{display:none;position:fixed;inset:0;z-index:8;background:#000e;align-items:center;justify-content:center;touch-action:pan-y}
 #dev>div{width:min(360px,90vw);max-height:92vh;overflow:auto;text-align:left;padding:14px}#dev h2{margin:0 0 8px;color:var(--red)}
@@ -47,10 +65,10 @@ canvas{display:block;position:fixed;inset:0}
 </style></head><body>
 <div class="hud"><div>❤<div id="bar"><div id="hp"></div></div></div><div id="wv"></div><div id="sc"></div></div>
 <div id="ch"></div><div id="hx"></div><div id="bb"><div id="bn2"></div><div id="bf"><i id="bfi"></i></div></div><div id="osd"></div><div class="b" id="ex">연습 종료</div><div id="wb"></div><div id="hurt"></div><div id="bn"></div><div id="ammo"></div>
-<div id="rot">📱↻<br>폰을 가로로 돌려주세요</div><div id="ui"><div id="joy"><div id="knob"></div></div><div class="b" id="ad">🎯</div><div class="b" id="sw">🔄</div><div class="b" id="cr">🧎</div><div class="b" id="rel">↻</div><div class="b" id="fire">🔫</div></div>
+<div id="rot">📱↻<br>아이패드를 가로로 돌려주세요<br><span style="font-size:14px;font-weight:400">화면을 가로로 놓으면 게임이 시작됩니다.</span></div><div id="ui"><div id="joy"><div id="knob"></div></div><div class="b" id="ad">🎯</div><div class="b" id="sw">🔄</div><div class="b" id="cr">🧎</div><div class="b" id="rel">↻</div><div class="b" id="fire">🔫</div></div>
 <div class="b" id="sb"></div><div id="inv"><div id="invc"></div></div><div id="dev"><div><h2>🛠 제작자 모드</h2><div id="dl"><p>비밀번호를 입력하세요</p><input id="dpw" type="password" inputmode="numeric" maxlength="8"><button class="it" id="dok"><span>확인</span><span></span></button><p class="s" id="derr"></p></div><div id="dm"></div><button class="it" id="dx"><span>닫기</span><span></span></button></div></div><div id="shop"><h2>🛠 쉘터 상점</h2><p id="gold"></p><div id="items"></div><div id="sel"><p id="story"></p><button class="it" id="c3" style="display:none"><span>웨이브 21~30 출격</span><span>스카이 빌딩</span></button><button class="it" id="c2"><span>웨이브 11~20 출격</span><span>마을 → 시청</span></button><button class="it" id="c1"><span>웨이브 1~10 다시</span><span>성당 → 실험실</span></button></div><button id="out">출격</button><p class="s">총과 아이템을 사고 준비되면 출격하세요</p><button class="dvb" id="ivb">🎒 가방</button> <button class="dvb" id="dv2">🛠 제작자 모드</button></div><div id="ov"><div><h1>🧟 좀비 웨이브 서바이벌</h1><p id="msg"></p><button id="go">시작</button><br><button class="dvb" id="pr">🎯 사격 연습</button> <button class="dvb" id="dv">🛠 제작자 모드</button>
-<p class="s">PC: WASD 이동 · 마우스 조준 · 클릭 사격 · R 장전 · 1~9 무기 · I 가방 · H 응급 키트 · C 웅크리기<br>폰: 왼쪽 조이스틱 이동 · 오른쪽 화면 드래그로 조준 · 🔄 무기 교체 · 🧎 웅크리기 · 🔫 사격</p></div></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<p class="s">PC: WASD 이동 · 마우스 조준 · 클릭 사격 · R 장전 · 1~9 무기 · I 가방 · H 응급 키트 · C 웅크리기<br>아이패드/폰: 가로 화면 권장 · 왼쪽 조이스틱 이동 · 오른쪽 화면 드래그로 조준 · 🔄 무기 교체 · 🧎 웅크리기 · 🔫 사격</p></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" onerror="document.body.insertAdjacentHTML('beforeend','<div style=\'position:fixed;inset:0;z-index:99;background:#111;color:white;padding:30px;display:grid;place-items:center;text-align:center;font:16px system-ui\'>게임 엔진을 불러오지 못했습니다.<br>인터넷 연결을 확인한 뒤 페이지를 새로고침해 주세요.</div>')"></script>
 <script>
 const T=THREE,$=id=>document.getElementById(id),body=document.body;
 if(matchMedia('(pointer:coarse)').matches)body.classList.add('touch');
@@ -69,8 +87,13 @@ float l=dot(col,vec3(.299,.587,.114));col=mix(vec3(l),col,.75)*vec3(1.,1.02,.96)
 col+=(h(u*vec2(1280.,720.)+time)-.5)*.09;col*=.94+.06*sin(u.y*900.+time*8.);col*=1.-.55*smoothstep(.6,1.5,length(vc));
 gl_FragColor=vec4(col,1.);}`});
 const pq=new T.Mesh(new T.PlaneGeometry(2,2),pm);pq.frustumCulled=false;ps.add(pq);
-function resize(){renderer.setSize(innerWidth,innerHeight);const q=Math.min(devicePixelRatio,2)*.7;rt0.setSize(Math.round(innerWidth*q),Math.round(innerHeight*q));pm.uniforms.asp.value=innerWidth/innerHeight;cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
-addEventListener('resize',resize);resize();
+function resize(){
+ const w=Math.max(1,document.documentElement.clientWidth||innerWidth),h=Math.max(1,document.documentElement.clientHeight||innerHeight);
+ renderer.setSize(w,h);const q=Math.min(devicePixelRatio,2)*.7;rt0.setSize(Math.max(1,Math.round(w*q)),Math.max(1,Math.round(h*q)));
+ pm.uniforms.asp.value=w/h;cam.aspect=w/h;cam.updateProjectionMatrix();
+}
+addEventListener('resize',resize);addEventListener('orientationchange',()=>setTimeout(resize,180));
+if(window.visualViewport)visualViewport.addEventListener('resize',resize);resize();
 const hemi=new T.HemisphereLight(0x998877,0x332211,.7);scene.add(hemi);
 const moon=new T.DirectionalLight(0xaabbff,.6);moon.position.set(10,20,5);scene.add(moon);
 const A=30;
@@ -385,7 +408,12 @@ function loop(n){requestAnimationFrame(loop);const dt=Math.min(.05,(n-last)/1000
 requestAnimationFrame(loop);cam.position.set(0,1.7,0);
 
 function lockIn(){
- if(!body.classList.contains('touch')){if(!lockFail)cv.requestPointerLock()}else{try{const de=document.documentElement;(de.requestFullscreen?de.requestFullscreen():Promise.reject()).then(()=>screen.orientation.lock('landscape')).catch(()=>{})}catch(e){}}};
+ if(!body.classList.contains('touch')){if(!lockFail&&cv.requestPointerLock)cv.requestPointerLock();}
+ else{
+  // iPad Safari는 전체 화면/방향 고정을 지원하지 않는 경우가 있어 실패해도 터치 플레이는 계속 가능하게 처리
+  try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{});}catch(e){}
+ }
+};
 $('go').onclick=()=>{$('ov').style.display='none';if(state==='pause'){state='play';lockIn();return}reset();openShop()};
 $('out').onclick=()=>{$('shop').style.display='none';if(wave===0){toStart();startWave()}else if(nextT!==null&&nextT<1e8){nextT=null;startWave()}state='play';lockIn()};
 const dev={god:0,inf:0,all:0};let devOK=false,dwv=1;
